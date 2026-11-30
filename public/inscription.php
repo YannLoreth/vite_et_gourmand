@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $donnees['pays'] = 'France';
       }
     } else {
-      $erreur_doublon = 'Un compte existe déjà avec cette adresse email. <a href="mot-de-passe-oublie.php">Mot de passe oublié ?</a>';
+      $erreur_doublon = 'Un compte existe déjà avec cette adresse email. <a href="pass_oublie.php">Mot de passe oublié ?</a>';
     }
   }
 }
@@ -99,6 +99,10 @@ require_once __DIR__ . '/../src/partials/header.php';
       <button class="btn btn-primary" type="submit">Valider</button>
     </div>
   </form>
+
+
+    <p>Déjà un compte ? <a href="connexion.php">Se connecter ici.</a></p>
+
 </section>
 
 <?php require_once __DIR__ . '/../src/partials/footer.php'; ?>

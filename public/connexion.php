@@ -54,6 +54,8 @@ require_once __DIR__ . '/../src/partials/header.php';
 
             </div>
 
+            <div class="form-text mt-2"><a href="pass_oublie.php">Mot de passe oublié ?</a></div>
+
         </fieldset>
 
         <div class="col-12 d-flex justify-content-end gap-2 mb-5">
@@ -61,4 +63,7 @@ require_once __DIR__ . '/../src/partials/header.php';
             <button class="btn btn-primary" type="submit">Valider</button>
         </div>
     </form>
+
+    <p>Pas de compte ? <a href="inscription.php">En créer un ici.</a></p>
+
 </section>
