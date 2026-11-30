@@ -55,3 +55,15 @@ function trouver_par_jeton(PDO $pdo, string $jeton): array|false
     $stmt_jeton->execute(['jeton' => $jeton]);
     return $stmt_jeton->fetch(PDO::FETCH_ASSOC);
 }
+
+// Enregistrer Mot de passe après réinit
+function changer_mot_de_passe(PDO $pdo, int $utilisateur_id, string $pass): bool
+{
+    $pass_hash = password_hash($pass, PASSWORD_DEFAULT);
+
+    $stmt_new_pass = $pdo->prepare("UPDATE utilisateur SET pass = :pass_hash, jeton_reinit = null, jeton_expiration = null WHERE utilisateur_id = :utilisateur_id");
+    return $stmt_new_pass->execute([
+        'utilisateur_id' => $utilisateur_id,
+        'pass_hash' => $pass_hash
+    ]);
+}
