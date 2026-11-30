@@ -49,8 +49,8 @@ require_once __DIR__ . '/../src/avis.php';
                 <div class="col-md-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title"><?= str_repeat('⭐', $card_avis['note']) ?> — <?= $card_avis['prenom'] ?> <?= substr($card_avis['nom'], 0, 1) ?>.</h5>
-                            <p class="card-text"><?= $card_avis['commentaire'] ?></p>
+                            <h5 class="card-title"><?= str_repeat('⭐', $card_avis['note']) ?> — <?= htmlspecialchars($card_avis['prenom']) ?> <?= htmlspecialchars(mb_substr($card_avis['nom'], 0, 1)) ?>.</h5>
+                            <p class="card-text"><?= htmlspecialchars($card_avis['commentaire']) ?></p>
                         </div>
                     </div>
                 </div>
