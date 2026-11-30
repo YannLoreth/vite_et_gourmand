@@ -47,3 +47,11 @@ function enregistrer_jeton(PDO $pdo, int $utilisateur_id, string $jeton): bool
         'utilisateur_id' => $utilisateur_id
     ]);
 }
+
+// Trouver le jeton de réinit d'un utilisateur 
+function trouver_par_jeton(PDO $pdo, string $jeton): array|false
+{
+    $stmt_jeton = $pdo->prepare("SELECT utilisateur_id FROM utilisateur WHERE jeton_reinit = :jeton AND jeton_expiration > NOW()");
+    $stmt_jeton->execute(['jeton' => $jeton]);
+    return $stmt_jeton->fetch(PDO::FETCH_ASSOC);
+}

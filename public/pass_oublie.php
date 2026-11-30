@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . "/../src/validation.php";
 require_once __DIR__ . "/../src/utilisateur.php";
 $succes = false;
+$lien_test = null;
 $erreur = [];
 $donnees = [];
 $donnees['email'] = trim($_POST['email'] ?? '');
@@ -23,6 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($fiche_utilisateur) {
             $jeton = bin2hex(random_bytes(32));
             enregistrer_jeton($pdo, $fiche_utilisateur['utilisateur_id'], $jeton);
+            // Temporaire, le lien sera ajouté aux mails quand ils seront mit en place
+            $lien_test = 'nouveau_pass.php?jeton=' . $jeton;
         }
     }
 }
@@ -37,6 +40,9 @@ require_once __DIR__ . '/../src/partials/header.php';
         <?php if ($succes): ?>
             <div class="alert alert-success" role="alert">Si cette adresse est associée à un compte, un lien pour réinitialiser votre mot de passe vient de vous être envoyé.</div>
         <?php endif; ?>
+        <?php if ($lien_test !== null): ?>
+            <div class="alert alert-warning" role="alert"><a href="<?= $lien_test ?>">Lien de test</a></div>
+        <?php endif; ?>    
 
         <fieldset class="border rounded p-3 mt-4 mb-4">
             <legend class="fs-5">Vos identifiants</legend>
