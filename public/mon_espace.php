@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . "/../src/validation.php";
 require_once __DIR__ . "/../src/utilisateur.php";
 require_once __DIR__ . "/../src/config/database.php";
+require_once __DIR__ . "/../src/commande.php";
 $donnees = [];
 $erreur = [];
 
@@ -11,6 +12,7 @@ if (!isset($_SESSION['utilisateur_id'])) {
     exit;
 }
 $informations_utilisateur = trouver_utilisateur_par_id($pdo, $_SESSION['utilisateur_id']);
+$commandes_utilisateur = trouver_commandes_utilisateur($pdo, $_SESSION['utilisateur_id']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -54,51 +56,28 @@ $lecture_seule = !isset($_GET['modifier']);
 // Infos de la base, remplacées par la saisie de l'utilisateur s'il y a eu une erreur
 $donnees = array_merge($informations_utilisateur, $donnees);
 $champs_formulaire = require __DIR__ . '/../src/config/champs.php';
+$statuts = require __DIR__ . '/../src/config/statuts.php';
 ?>
 
 <section class="container mt-4 mb-auto">
 
     <h1>Bonjour, <?= htmlspecialchars($_SESSION['prenom']) ?></h1>
-
-    <form class="needs-validation" method="post" novalidate>
-
-    <fieldset class="border rounded p-3 mt-4 mb-4">
-
-        <legend class="fs-5">Vos coordonnées</legend>
-
-        <div class="row g-3">
-
-            <?php foreach ($champs_formulaire as $nom_champ => $description_champ) {
-                if ($description_champ['groupe'] !== 'coordonnees' || $nom_champ === 'pays') {
-                    continue;
-                }
-                require __DIR__ . '/../src/partials/champs_formulaires.php';
-            }
-            ?>
-
-
-
-            <?php foreach ($champs_formulaire as $nom_champ => $description_champ) {
-                if ($description_champ['groupe'] !== 'identifiants' || $nom_champ === 'pass') {
-                    continue;
-                }
-                $description_champ['verrouille'] = true;
-                require __DIR__ . '/../src/partials/champs_formulaires.php';
-            }
-            ?>
-
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#infos" type="button">Mes informations</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#commandes" type="button">Mes commandes</button>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="infos">
+            <?php require_once __DIR__ . '/../src/partials/mon_espace/infos.php'; ?>
         </div>
-
-        <div class="d-flex justify-content-end gap-2 mt-3">
-            <?php if ($lecture_seule): ?>
-                <a class="btn btn-primary" href="mon_espace.php?modifier=1">Modifier</a>
-            <?php else: ?>
-                <a class="btn btn-secondary" href="mon_espace.php">Annuler</a>
-                <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <?php endif; ?>
+        <div class="tab-pane fade" id="commandes">
+            <?php require_once __DIR__ . '/../src/partials/mon_espace/commandes.php'; ?>
         </div>
-    </fieldset>
-    </form>
+    </div>
 
 </section>
 

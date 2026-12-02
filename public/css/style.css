@@ -84,3 +84,131 @@ button {
   border-color: var(--couleur-vert-fonce);
   box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--couleur-vert-fonce) 50%, transparent);
 }
+
+/* Onglets (page Mon espace) */
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--couleur-vert-clair);
+  --bs-nav-tabs-link-hover-border-color: transparent;
+  --bs-nav-tabs-link-active-color: var(--couleur-vert-fonce);
+  --bs-nav-tabs-link-active-bg: var(--couleur-fond-clair);
+  --bs-nav-tabs-link-active-border-color: var(--couleur-vert-clair) var(--couleur-vert-clair) var(--couleur-fond-clair);
+  margin-top: 1.5rem;
+}
+
+.nav-tabs .nav-link {
+  color: var(--couleur-vert-fonce);
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--couleur-accent);
+}
+
+.nav-tabs .nav-link:focus-visible {
+  box-shadow: none;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+  border-top: 3px solid var(--couleur-accent);
+}
+
+/* Le contenu de l'onglet se colle sous la barre d'onglets */
+.tab-content fieldset {
+  margin-top: 0 !important;
+  border-top: none !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+
+/* Tableau des commandes (onglet « Mes commandes ») */
+.tab-content .table {
+  --bs-table-bg: var(--couleur-fond-clair);
+  --bs-table-color: var(--couleur-texte-sombre);
+  --bs-table-hover-bg: color-mix(in srgb, var(--couleur-vert-clair) 35%, transparent);
+  --bs-table-hover-color: var(--couleur-texte-sombre);
+  border: 1px solid var(--couleur-vert-clair);
+  border-top: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 2rem;
+}
+
+.tab-content .table thead th {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--couleur-vert-fonce);
+  background: color-mix(in srgb, var(--couleur-vert-clair) 30%, var(--couleur-fond-clair));
+  border-bottom: 2px solid var(--couleur-accent);
+  padding: 0.9rem 1rem;
+}
+
+.tab-content .table tbody td {
+  padding: 0.8rem 1rem;
+  vertical-align: middle;
+  border-color: color-mix(in srgb, var(--couleur-vert-clair) 60%, transparent);
+}
+
+.tab-content .table tbody tr:hover td {
+  background: color-mix(in srgb, var(--couleur-vert-clair) 25%, var(--couleur-fond-clair));
+}
+
+
+/* Badges de statut de commande
+   Utilisation : <span class="badge-statut statut-CODE">…</span>
+   où CODE est le libellé de la table statut_commande (ex. statut-en_preparation) */
+.badge-statut {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  /* couleur par défaut, si un statut n'a pas de couleur dédiée */
+  background: color-mix(in srgb, var(--couleur-fond-sombre) 10%, var(--couleur-fond-clair));
+  color: var(--couleur-fond-sombre);
+}
+
+/* En attente de validation : gris neutre */
+.statut-en_attente {
+  background: color-mix(in srgb, var(--couleur-fond-sombre) 10%, var(--couleur-fond-clair));
+  color: var(--couleur-fond-sombre);
+  border-color: color-mix(in srgb, var(--couleur-fond-sombre) 25%, transparent);
+}
+
+/* Acceptée : vert */
+.statut-accepte {
+  background: color-mix(in srgb, var(--couleur-vert-clair) 55%, var(--couleur-fond-clair));
+  color: var(--couleur-vert-fonce);
+  border-color: var(--couleur-vert-clair);
+}
+
+/* En préparation et en livraison : terracotta (ça bouge en cuisine) */
+.statut-en_preparation,
+.statut-en_cours_de_livraison {
+  background: color-mix(in srgb, var(--couleur-accent) 15%, var(--couleur-fond-clair));
+  color: var(--couleur-accent);
+  border-color: color-mix(in srgb, var(--couleur-accent) 40%, transparent);
+}
+
+/* Livrée : vert plein */
+.statut-livre {
+  background: var(--couleur-vert-fonce);
+  color: var(--couleur-texte-clair);
+}
+
+/* En attente du retour de matériel : terracotta plein (action attendue du client) */
+.statut-en_attente_du_retour_de_materiel {
+  background: var(--couleur-accent);
+  color: var(--couleur-texte-clair);
+}
+
+/* Terminée : sombre, discret */
+.statut-terminee {
+  background: var(--couleur-fond-sombre);
+  color: var(--couleur-texte-clair);
+}
