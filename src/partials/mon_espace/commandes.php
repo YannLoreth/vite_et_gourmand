@@ -37,6 +37,7 @@
         </table>
 
         <?php foreach ($commandes_utilisateur as $commande) : ?>
+            <?php $commande_modifiable = $commande['libelle'] === 'en_attente'; ?>
             <div class="modal fade" id="detail-<?= htmlspecialchars($commande['numero_commande']) ?>" tabindex="-1">
                 <div class="modal-dialog modal-dialog-centered modal-lg">
                     <div class="modal-content ticket">
@@ -75,6 +76,16 @@
                                     <span><?= htmlspecialchars(number_format($commande['prix_livraison'] + $commande['prix_menu'], 2, ',', ' ') . ' €') ?></span>
                                 </div>
                             </div>
+                        </div>
+                        <div class="modal-footer">
+
+                            <button type="button" class="btn btn-ticket btn-ticket-modifier" <?php if (!$commande_modifiable) : ?>disabled<?php endif; ?>>Modifier la commande</button>
+
+                            <form method="post">
+                                <input type="hidden" name="action" value="annuler_commande">
+                                <input type="hidden" name="numero_commande" value="<?= htmlspecialchars($commande['numero_commande']) ?>">
+                                <button type="submit" class="btn btn-ticket btn-ticket-annuler" <?php if (!$commande_modifiable) : ?>disabled<?php endif; ?>>Annuler la commande</button>
+                            </form>
                         </div>
                     </div>
                 </div>

@@ -208,6 +208,14 @@ button {
   color: var(--couleur-texte-clair);
 }
 
+/* Annulée : barré et pâle, la commande n'a plus cours */
+.statut-annulee {
+  background: transparent;
+  color: color-mix(in srgb, var(--couleur-texte-sombre) 55%, transparent);
+  border-color: color-mix(in srgb, var(--couleur-texte-sombre) 25%, transparent);
+  text-decoration: line-through;
+}
+
 /* Terminée : sombre, discret */
 .statut-terminee {
   background: var(--couleur-fond-sombre);
@@ -534,4 +542,55 @@ button {
   padding-top: 0.8rem;
   font-size: 1.3rem;
   text-transform: uppercase;
+}
+
+/* ===== Boutons Modifier / Annuler en bas du ticket ===== */
+/* Pied de ticket : séparé par des tirets comme le reste, boutons centrés */
+.ticket .modal-footer {
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 1.25rem;
+  padding: 1rem 0 1.75rem;
+  border-top: 2px dashed var(--trait-ticket);
+}
+
+/* Style commun : bouton « pilule », discret, aux couleurs de la charte */
+.btn-ticket {
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Modifier : contour vert, se remplit au survol */
+.btn-ticket-modifier {
+  color: var(--couleur-vert-fonce);
+  border: 2px solid var(--couleur-vert-fonce);
+  background: transparent;
+}
+
+.btn-ticket-modifier:hover {
+  color: var(--couleur-texte-clair);
+  background: var(--couleur-vert-fonce);
+  border-color: var(--couleur-vert-fonce);
+}
+
+/* Annuler : action « sensible », en terracotta, plus discrète (sans fond) */
+.btn-ticket-annuler {
+  color: var(--couleur-accent);
+  border: 2px solid transparent;
+  background: transparent;
+}
+
+.btn-ticket-annuler:hover {
+  color: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+  background: transparent;
+}
+
+/* Boutons inactifs (commande acceptée ou plus) : visibles mais pâles */
+.btn-ticket:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }

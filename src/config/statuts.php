@@ -40,4 +40,9 @@ return [
     'explication' => "Votre commande est terminée. Merci pour votre confiance !",
     'prochaine_etape' => "Vous pouvez maintenant donner votre avis.",
   ],
+  'annulee' => [
+    'texte' => 'Annulée',
+    'explication' => "Cette commande a été annulée.",
+    'prochaine_etape' => "Aucune. Vous pouvez passer une nouvelle commande quand vous le souhaitez.",
+  ],
 ];

@@ -16,6 +16,12 @@ $commandes_utilisateur = trouver_commandes_utilisateur($pdo, $_SESSION['utilisat
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+if (($_POST['action'] ?? '') === 'annuler_commande') {
+    annuler_commande($pdo, $_SESSION['utilisateur_id'], (int) $_POST['numero_commande']);
+    header('Location: mon_espace.php');
+    exit;
+}
+
     foreach (['nom', 'prenom', 'telephone', 'addresse_postale', 'code_postal', 'ville'] as $champ) {
         $donnees[$champ] = trim($_POST[$champ] ?? '');
     }

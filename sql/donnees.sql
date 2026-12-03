@@ -63,7 +63,9 @@ INSERT INTO statut_commande (libelle) VALUES
 ('en_cours_de_livraison'),
 ('livre'),
 ('en_attente_du_retour_de_materiel'),
-('terminee');
+('terminee'),
+('en_attente'),
+('annulee');
 
 -- utilisateur
 INSERT INTO utilisateur (email, pass, prenom, nom, telephone, ville, pays, addresse_postale, roles_id, code_postal) VALUES
