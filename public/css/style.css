@@ -84,3 +84,609 @@ button {
   border-color: var(--couleur-vert-fonce);
   box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--couleur-vert-fonce) 50%, transparent);
 }
+
+/* Onglets (page Mon espace) */
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--couleur-vert-clair);
+  --bs-nav-tabs-link-hover-border-color: transparent;
+  --bs-nav-tabs-link-active-color: var(--couleur-vert-fonce);
+  --bs-nav-tabs-link-active-bg: var(--couleur-fond-clair);
+  --bs-nav-tabs-link-active-border-color: var(--couleur-vert-clair) var(--couleur-vert-clair) var(--couleur-fond-clair);
+  margin-top: 1.5rem;
+}
+
+.nav-tabs .nav-link {
+  color: var(--couleur-vert-fonce);
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--couleur-accent);
+}
+
+.nav-tabs .nav-link:focus-visible {
+  box-shadow: none;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+  border-top: 3px solid var(--couleur-accent);
+}
+
+/* Le contenu de l'onglet se colle sous la barre d'onglets */
+/* Même cadre pour tous les onglets : le fieldset des coordonnées
+   et la div .cadre-onglet qui entoure le tableau des commandes */
+.tab-content fieldset,
+.tab-content .cadre-onglet {
+  margin-top: 0 !important;
+  border-top: none !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+
+/* Tableau des commandes (onglet « Mes commandes ») */
+.tab-content .table {
+  --bs-table-bg: var(--couleur-fond-clair);
+  --bs-table-color: var(--couleur-texte-sombre);
+  --bs-table-hover-bg: color-mix(in srgb, var(--couleur-vert-clair) 35%, transparent);
+  --bs-table-hover-color: var(--couleur-texte-sombre);
+  /* Pas de bordure ni d'ombre ici : c'est le cadre .cadre-onglet qui s'en charge */
+  margin-bottom: 0;
+}
+
+.tab-content .table thead th {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--couleur-vert-fonce);
+  background: color-mix(in srgb, var(--couleur-vert-clair) 30%, var(--couleur-fond-clair));
+  border-bottom: 2px solid var(--couleur-accent);
+  padding: 0.9rem 1rem;
+}
+
+.tab-content .table tbody td {
+  padding: 0.8rem 1rem;
+  vertical-align: middle;
+  border-color: color-mix(in srgb, var(--couleur-vert-clair) 60%, transparent);
+}
+
+.tab-content .table tbody tr:hover td {
+  background: color-mix(in srgb, var(--couleur-vert-clair) 25%, var(--couleur-fond-clair));
+}
+
+
+/* Badges de statut de commande
+   Utilisation : <span class="badge-statut statut-CODE">…</span>
+   où CODE est le libellé de la table statut_commande (ex. statut-en_preparation) */
+.badge-statut {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  /* couleur par défaut, si un statut n'a pas de couleur dédiée */
+  background: color-mix(in srgb, var(--couleur-fond-sombre) 10%, var(--couleur-fond-clair));
+  color: var(--couleur-fond-sombre);
+}
+
+/* En attente de validation : gris neutre */
+.statut-en_attente {
+  background: color-mix(in srgb, var(--couleur-fond-sombre) 10%, var(--couleur-fond-clair));
+  color: var(--couleur-fond-sombre);
+  border-color: color-mix(in srgb, var(--couleur-fond-sombre) 25%, transparent);
+}
+
+/* Acceptée : vert */
+.statut-accepte {
+  background: color-mix(in srgb, var(--couleur-vert-clair) 55%, var(--couleur-fond-clair));
+  color: var(--couleur-vert-fonce);
+  border-color: var(--couleur-vert-clair);
+}
+
+/* En préparation et en livraison : terracotta (ça bouge en cuisine) */
+.statut-en_preparation,
+.statut-en_cours_de_livraison {
+  background: color-mix(in srgb, var(--couleur-accent) 15%, var(--couleur-fond-clair));
+  color: var(--couleur-accent);
+  border-color: color-mix(in srgb, var(--couleur-accent) 40%, transparent);
+}
+
+/* Livrée : vert plein */
+.statut-livre {
+  background: var(--couleur-vert-fonce);
+  color: var(--couleur-texte-clair);
+}
+
+/* En attente du retour de matériel : terracotta plein (action attendue du client) */
+.statut-en_attente_du_retour_de_materiel {
+  background: var(--couleur-accent);
+  color: var(--couleur-texte-clair);
+}
+
+/* Annulée : barré et pâle, la commande n'a plus cours */
+.statut-annulee {
+  background: transparent;
+  color: color-mix(in srgb, var(--couleur-texte-sombre) 55%, transparent);
+  border-color: color-mix(in srgb, var(--couleur-texte-sombre) 25%, transparent);
+  text-decoration: line-through;
+}
+
+/* Terminée : sombre, discret */
+.statut-terminee {
+  background: var(--couleur-fond-sombre);
+  color: var(--couleur-texte-clair);
+}
+
+/* ===== Bouton « œil » (voir le détail d'une commande) ===== */
+/* Pas de bordure, ni au clic ni au survol : seule l'icône change de couleur */
+.tab-content .table .btn,
+.tab-content .table .btn:hover,
+.tab-content .table .btn:active,
+.tab-content .table .btn:focus {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+  color: var(--couleur-vert-fonce);
+}
+
+.tab-content .table .btn:hover {
+  color: var(--couleur-accent);
+}
+
+/* Icône un peu plus grande que le texte du tableau */
+.tab-content .table .btn .bi {
+  font-size: 1.25rem;
+}
+
+/* Navigation au clavier : on garde un contour visible (accessibilité) */
+.tab-content .table .btn:focus-visible {
+  outline: 2px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+
+/* ===== Modale « détail de la commande » ===== */
+/* Fond crème, coins arrondis, sans bordure grise de Bootstrap */
+.modal-content {
+  background: var(--couleur-fond-clair);
+  border: none;
+  border-radius: 0.75rem;
+}
+
+/* En-tête : bandeau vert foncé, arrondi en haut comme la modale */
+.modal-header {
+  background: var(--couleur-vert-fonce);
+  border-bottom: none;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+/* Le titre reprend la typo des h2 mais sans leurs grandes marges */
+.modal-title {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--couleur-texte-clair);
+}
+
+/* Pied de modale (s'il y en a un) : même filet qu'en haut */
+.modal-footer {
+  border-top: 1px solid var(--couleur-vert-clair);
+}
+
+/* Voile derrière la modale : couleur sombre de la charte */
+.modal-backdrop.show {
+  background: var(--couleur-fond-sombre);
+  opacity: 0.6;
+}
+
+/* Croix de fermeture : crème sur fond vert, plus épaisse, collée à droite.
+   min-width: 0 annule la règle générale « button { min-width: 8rem } »
+   qui élargissait la croix et la décalait vers le centre. */
+.modal-header .btn-close {
+  min-width: 0;
+  opacity: 1;
+  --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M2 2l12 12M14 2L2 14' stroke='%23F5F1E8' stroke-width='2.5' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+.modal-header .btn-close:focus {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--couleur-texte-clair) 60%, transparent);
+}
+
+/* Tableau dans son cadre : pas de marge ni de trait sous la dernière ligne */
+.tab-content .cadre-onglet .table {
+  margin-bottom: 0;
+}
+
+.tab-content .cadre-onglet .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Le tableau occupe tout le cadre, bord à bord (sinon le padding p-3 le décale) */
+.tab-content .cadre-onglet {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* Le message « aucune commande » garde, lui, une marge intérieure */
+.tab-content .cadre-onglet > p {
+  margin: 0;
+  padding: 1rem;
+}
+
+/* ===== Contenu de la modale « détail de la commande » ===== */
+
+/* Nom du menu, mis en avant en haut à gauche */
+.detail-menu {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--couleur-vert-fonce);
+  margin: 0;
+}
+
+/* Explication du statut, sous le titre */
+.detail-explication {
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--couleur-texte-sombre) 75%, transparent);
+  margin: 0.25rem 0 0; /* les deux lignes (explication + prochaine étape) restent collées */
+}
+
+/* Dates côte à côte, dans de petites cartes */
+.detail-dates {
+  display: flex;
+  justify-content: center; /* cartes centrées dans la modale */
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.detail-date {
+  /* largeur = celle du texte (plus de flex: 1 qui étirait les cartes) */
+  text-align: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--couleur-vert-clair) 30%, var(--couleur-fond-clair));
+}
+
+/* Petit libellé au-dessus de la date */
+.detail-date-libelle {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--couleur-vert-fonce);
+}
+
+/* La date elle-même, en grand */
+.detail-date-valeur {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Facturette : fond blanc, bordure fine, comme un ticket de caisse */
+.facturette {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--couleur-texte-sombre) 12%, transparent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-variant-numeric: tabular-nums; /* chiffres alignés */
+}
+
+/* Une ligne de la facturette : libellé à gauche, montant à droite */
+.facturette-ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3rem 0;
+}
+
+/* Pointillés entre le libellé et le montant (comme sur un menu de restaurant).
+   Le libellé (1er span) prend toute la place libre, et son ::after
+   remplit cet espace avec une bordure en pointillés. */
+.facturette-ligne span:first-child {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+}
+
+.facturette-ligne span:first-child::after {
+  content: '';
+  flex: 1;
+  margin: 0 0.5rem;
+  border-bottom: 1px dotted color-mix(in srgb, var(--couleur-texte-sombre) 25%, transparent);
+}
+
+/* Pas de pointillés sur la ligne du total : le trait au-dessus suffit */
+.facturette-total span:first-child::after {
+  border-bottom: none;
+}
+
+/* Ligne du total : séparée par un trait fin, en gras et en terracotta */
+.facturette-total {
+  border-top: 1px solid color-mix(in srgb, var(--couleur-texte-sombre) 20%, transparent);
+  margin-top: 0.4rem;
+  padding-top: 0.7rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--couleur-accent);
+}
+
+/* =====================================================================
+   Variante « ticket de caisse » de la modale de détail
+   Activée en ajoutant la classe .ticket sur la div .modal-content.
+   Pour revenir à l'ancienne modale : il suffit de retirer la classe.
+   ===================================================================== */
+
+.modal-content.ticket {
+  --papier: #FFFDF8;
+  --trait-ticket: color-mix(in srgb, var(--couleur-texte-sombre) 35%, transparent);
+  max-width: 520px;          /* un ticket, c'est étroit */
+  margin: 0 auto;
+  background: var(--papier);
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Bords dentelés en haut et en bas (papier déchiré) :
+   une bande de petits triangles dessinés avec deux dégradés */
+.modal-content.ticket::before,
+.modal-content.ticket::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+
+.modal-content.ticket::before {
+  top: -10px;
+  background-image:
+    linear-gradient(45deg, var(--papier) 50%, transparent 50%),
+    linear-gradient(-45deg, var(--papier) 50%, transparent 50%);
+}
+
+.modal-content.ticket::after {
+  bottom: -10px;
+  background-image:
+    linear-gradient(135deg, var(--papier) 50%, transparent 50%),
+    linear-gradient(-135deg, var(--papier) 50%, transparent 50%);
+}
+
+/* En-tête : plus de bandeau vert, titre centré comme l'en-tête d'un ticket */
+.ticket .modal-header {
+  background: transparent;
+  border-radius: 0;
+  justify-content: center;
+  border-bottom: 2px dashed var(--trait-ticket);
+  margin: 0 1.25rem;
+  padding: 1.5rem 0 1rem;
+  position: relative;
+}
+
+.ticket .modal-title {
+  color: var(--couleur-vert-fonce);
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* La croix reste en haut à droite, et repasse en vert sur le papier */
+.ticket .modal-header .btn-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0;
+  margin: 0;
+  --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M2 2l12 12M14 2L2 14' stroke='%235C7A5C' stroke-width='2.5' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+.ticket .modal-body {
+  padding: 1rem 1.25rem 1.75rem;
+}
+
+/* Dates : lignes de ticket, police « machine à écrire », entre deux pointillés */
+.ticket .detail-dates {
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0;
+  margin: 1rem 0;
+  border-top: 2px dashed var(--trait-ticket);
+  border-bottom: 2px dashed var(--trait-ticket);
+}
+
+.ticket .detail-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0;
+  background: none;
+  text-align: left;
+  font-family: 'Courier New', ui-monospace, monospace;
+}
+
+.ticket .detail-date-libelle {
+  display: inline;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  color: var(--couleur-texte-sombre);
+}
+
+.ticket .detail-date-valeur {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Facturette : plus de cadre, police « machine à écrire », pas de pointillés de liaison */
+.ticket .facturette {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-size: 1rem;
+}
+
+.ticket .facturette-ligne span:first-child::after {
+  border-bottom: none;
+}
+
+/* Total : en majuscules, plus gros, sous un double trait pointillé */
+.ticket .facturette-total {
+  border-top: 2px dashed var(--trait-ticket);
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+/* ===== Suivi de la commande (historique daté des statuts) ===== */
+/* Une frise verticale : un point par étape, reliés par un trait fin.
+   La dernière étape (statut actuel) ressort en terracotta. */
+.historique {
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px dashed var(--trait-ticket);
+  font-family: 'Courier New', ui-monospace, monospace;
+}
+
+.historique-titre {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--couleur-vert-fonce);
+}
+
+.historique-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chaque étape : statut à gauche, date à droite, avec de la place pour le point */
+.historique-etape {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.15rem 0 0.15rem 1.4rem;
+  font-size: 0.9rem;
+}
+
+/* Le point de l'étape */
+.historique-etape::before {
+  content: '';
+  position: absolute;
+  left: 0.3rem;
+  top: 0.55rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--couleur-vert-clair);
+  border: 2px solid var(--couleur-vert-fonce);
+}
+
+/* Le trait qui relie un point au suivant (pas après la dernière étape) */
+.historique-etape:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.3rem + 0.275rem - 1px);
+  top: 1.1rem;
+  bottom: -0.6rem;
+  width: 2px;
+  background: var(--couleur-vert-clair);
+}
+
+.historique-date {
+  white-space: nowrap;
+  color: var(--couleur-texte-sombre);
+}
+
+/* Dernière étape = statut actuel : point plein et texte en terracotta */
+.historique-etape:last-child .historique-statut {
+  font-weight: 700;
+  color: var(--couleur-accent);
+}
+
+.historique-etape:last-child::before {
+  background: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+}
+
+/* ===== Boutons Modifier / Annuler en bas du ticket ===== */
+/* Pied de ticket : séparé par des tirets comme le reste, boutons centrés */
+.ticket .modal-footer {
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 1.25rem;
+  padding: 1rem 0 1.75rem;
+  border-top: 2px dashed var(--trait-ticket);
+}
+
+/* Style commun : bouton « pilule », discret, aux couleurs de la charte */
+.btn-ticket {
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Modifier : contour vert, se remplit au survol */
+.btn-ticket-modifier {
+  color: var(--couleur-vert-fonce);
+  border: 2px solid var(--couleur-vert-fonce);
+  background: transparent;
+}
+
+.btn-ticket-modifier:hover {
+  color: var(--couleur-texte-clair);
+  background: var(--couleur-vert-fonce);
+  border-color: var(--couleur-vert-fonce);
+}
+
+/* Annuler : action « sensible », en terracotta, plus discrète (sans fond) */
+.btn-ticket-annuler {
+  color: var(--couleur-accent);
+  border: 2px solid transparent;
+  background: transparent;
+}
+
+.btn-ticket-annuler:hover {
+  color: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+  background: transparent;
+}
+
+/* Boutons inactifs (commande acceptée ou plus) : visibles mais pâles */
+.btn-ticket:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== Toast de confirmation (message flash, ex. « Votre commande a été annulée. ») ===== */
+.toast-vg {
+  background: var(--couleur-vert-fonce);
+  color: var(--couleur-texte-clair);
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.toast-vg .toast-body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+/* Croix crème sur fond vert, sans la largeur minimale des boutons */
+.toast-vg .btn-close {
+  min-width: 0;
+  opacity: 1;
+  --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M2 2l12 12M14 2L2 14' stroke='%23F5F1E8' stroke-width='2.5' stroke-linecap='round'/%3e%3c/svg%3e");
+}

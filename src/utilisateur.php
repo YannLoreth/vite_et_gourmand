@@ -30,12 +30,20 @@ function creer_utilisateur(PDO $pdo, array $donnees): bool
     ]);
 }
 
-// Retrouver un utilisateur
+// Retrouver un utilisateur via son mail
 function trouver_utilisateur(PDO $pdo, string $email): array|false
 {
-    $stmt_verif = $pdo->prepare("SELECT utilisateur_id, prenom, pass, roles_id FROM utilisateur WHERE email = :email");
-    $stmt_verif->execute(['email' => $email]);
-    return $stmt_verif->fetch(PDO::FETCH_ASSOC);
+    $stmt_utilisateur_mail = $pdo->prepare("SELECT utilisateur_id, prenom, pass, roles_id FROM utilisateur WHERE email = :email");
+    $stmt_utilisateur_mail->execute(['email' => $email]);
+    return $stmt_utilisateur_mail->fetch(PDO::FETCH_ASSOC);
+}
+
+// Retrouver un utilisateur via son ID
+function trouver_utilisateur_par_id(PDO $pdo, int $utilisateur_id): array|false
+{
+    $stmt_utilisateur_id = $pdo->prepare("SELECT utilisateur_id, prenom, nom, email, telephone, addresse_postale, code_postal, ville FROM utilisateur WHERE utilisateur_id = :utilisateur_id");
+    $stmt_utilisateur_id->execute(['utilisateur_id' => $utilisateur_id]);
+    return $stmt_utilisateur_id->fetch(PDO::FETCH_ASSOC);
 }
 
 //Enregistrer jeton de réinitialisation MDP
@@ -65,5 +73,21 @@ function changer_mot_de_passe(PDO $pdo, int $utilisateur_id, string $pass): bool
     return $stmt_new_pass->execute([
         'utilisateur_id' => $utilisateur_id,
         'pass_hash' => $pass_hash
+    ]);
+}
+
+// Modifier coordonées utilisateur 
+
+function modifier_utilisateur(PDO $pdo, int $utilisateur_id, array $donnees): bool
+{
+    $stmt_modif_user = $pdo->prepare("UPDATE utilisateur SET nom = :nom, prenom = :prenom, addresse_postale = :addresse_postale, ville = :ville, code_postal = :code_postal, telephone = :telephone WHERE utilisateur_id = :utilisateur_id");
+    return $stmt_modif_user->execute([
+        'nom' => $donnees['nom'],
+        'prenom' => $donnees['prenom'],
+        'addresse_postale' => $donnees['addresse_postale'],
+        'ville' => $donnees['ville'],
+        'code_postal' => $donnees['code_postal'],
+        'telephone' => $donnees['telephone'],
+        'utilisateur_id' => $utilisateur_id,
     ]);
 }

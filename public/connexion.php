@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['utilisateur_id'] = $fiche_utilisateur['utilisateur_id'];
             $_SESSION['prenom'] = $fiche_utilisateur['prenom'];
             $_SESSION['roles_id'] = $fiche_utilisateur['roles_id'];
-            header('Location: index.php');
+            header('Location: mon_espace.php');
             exit;
         }
     }

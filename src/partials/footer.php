@@ -23,5 +23,6 @@
 </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>document.querySelectorAll('.toast').forEach(t => bootstrap.Toast.getOrCreateInstance(t).show());</script>
 </body>
 </html>

@@ -63,7 +63,9 @@ INSERT INTO statut_commande (libelle) VALUES
 ('en_cours_de_livraison'),
 ('livre'),
 ('en_attente_du_retour_de_materiel'),
-('terminee');
+('terminee'),
+('en_attente'),
+('annulee');
 
 -- utilisateur
 INSERT INTO utilisateur (email, pass, prenom, nom, telephone, ville, pays, addresse_postale, roles_id, code_postal) VALUES
@@ -82,3 +84,26 @@ INSERT INTO avis (note, commentaire, statut_avis_id, numero_commande) VALUES
 (5, 'Menu de Noël réservé pour 12 personnes, tout était parfait ! Les plats étaient copieux, bien présentés, et la livraison est arrivée pile à l''heure. On recommande à 100%.', 2, 1),
 (4, 'Très bonne prestation pour l''anniversaire de ma fille. Quelques minutes de retard sur la livraison, mais l''équipe nous a prévenus à l''avance. Les plats étaient délicieux, on recommencera.', 2, 2),
 (5, 'Première commande chez Vite & Gourmand pour un menu classique entre amis, et clairement pas la dernière. Rapport qualité-prix excellent, et le service client a été très réactif à mes questions.', 2, 3);
+
+-- historique_statut (ids des statuts : 1 accepte, 2 en_preparation, 3 en_cours_de_livraison,
+-- 4 livre, 5 en_attente_du_retour_de_materiel, 6 terminee, 7 en_attente, 8 annulee)
+INSERT INTO historique_statut (numero_commande, statut_commande_id, date_changement) VALUES
+(1, 7, '2026-12-10 09:14:00'),
+(1, 1, '2026-12-10 11:02:00'),
+(1, 2, '2026-12-24 08:00:00'),
+(1, 3, '2026-12-24 11:15:00'),
+(1, 4, '2026-12-24 11:58:00'),
+(1, 5, '2026-12-24 12:00:00'),
+(1, 6, '2026-12-27 10:30:00'),
+(2, 7, '2026-09-01 18:20:00'),
+(2, 1, '2026-09-02 09:05:00'),
+(2, 2, '2026-09-15 15:00:00'),
+(2, 3, '2026-09-15 18:20:00'),
+(2, 4, '2026-09-15 18:55:00'),
+(2, 6, '2026-09-16 09:00:00'),
+(3, 7, '2026-08-20 10:40:00'),
+(3, 1, '2026-08-20 14:10:00'),
+(3, 2, '2026-08-28 09:30:00'),
+(3, 3, '2026-08-28 12:15:00'),
+(3, 4, '2026-08-28 12:50:00'),
+(3, 6, '2026-08-29 09:00:00');

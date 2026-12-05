@@ -30,14 +30,22 @@
                       <li class="nav-item">
                           <a class="nav-link" href="#">Contact</a>
                       </li>
-                      <li class="nav-item">
-                          <?php if (isset($_SESSION['utilisateur_id'])): ?>
+                      <?php if (isset($_SESSION['utilisateur_id'])): ?>
+                          <li class="nav-item">
+                              <a class="nav-link" href="mon_espace.php">Mon espace</a>
+                          </li>
+                          <li class="nav-item">
                               <a class="nav-link" href="deconnexion.php">Déconnexion</a>
-                          <?php else: ?>    
-                            <a class="nav-link" href="connexion.php">Connexion</a>  
-                          <?php endif ?>
-                      </li>
+                          </li>
+                      <?php else: ?>
+                          <li class="nav-item">
+                              <a class="nav-link" href="connexion.php">Connexion</a>
+                          </li>
+                      <?php endif ?>
+
                   </ul>
               </div>
           </div>
       </nav>
+
+     <?php require __DIR__ . '/toasts.php'; ?>
