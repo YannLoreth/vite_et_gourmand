@@ -46,6 +46,14 @@
             $modale_pied    = __DIR__ . '/actions_commandes.php';
             require __DIR__ . '/../modale.php';
             ?>
+            <?php
+            $modale_id      = 'annuler-' . $commande['numero_commande'];
+            $modale_titre   = 'Annuler la commande';
+            $modale_classe  = 'ticket';
+            $modale_contenu = __DIR__ . '/annulation_message.php';
+            $modale_pied    = __DIR__ . '/annulation_actions.php';
+            require __DIR__ . '/../modale.php';
+            ?>
         <?php endforeach; ?>
     <?php endif; ?>
 </div>
