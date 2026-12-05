@@ -168,3 +168,17 @@ CREATE TABLE avis
     FOREIGN KEY (numero_commande) 
       REFERENCES commande(numero_commande)
 );
+
+-- Journal des changements de statut d'une commande (suivi daté exigé par l'énoncé).
+-- On ajoute une ligne à chaque changement, on n'en supprime jamais.
+CREATE TABLE historique_statut
+(
+    historique_statut_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    numero_commande INT NOT NULL,
+    statut_commande_id INT NOT NULL,
+    date_changement DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (numero_commande)
+      REFERENCES commande(numero_commande),
+    FOREIGN KEY (statut_commande_id)
+      REFERENCES statut_commande(statut_commande_id)
+);

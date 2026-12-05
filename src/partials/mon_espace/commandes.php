@@ -38,6 +38,7 @@
 
         <?php foreach ($commandes_utilisateur as $commande) : ?>
             <?php $commande_modifiable = $commande['libelle'] === 'en_attente'; ?>
+            <?php $historique = trouver_historique_commande($pdo, $commande['numero_commande']); ?>
             <?php
             $modale_id      = 'detail-' . $commande['numero_commande'];
             $modale_titre   = 'Commande N°' . $commande['numero_commande'];
