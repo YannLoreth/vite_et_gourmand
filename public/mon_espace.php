@@ -18,7 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 if (($_POST['action'] ?? '') === 'annuler_commande') {
     annuler_commande($pdo, $_SESSION['utilisateur_id'], (int) $_POST['numero_commande']);
-    header('Location: mon_espace.php');
+    $_SESSION['message_toast'] = "Votre commande a été annulée.";
+    header('Location: mon_espace.php?onglet=commandes');
     exit;
 }
 
@@ -58,6 +59,7 @@ $titre_page = "Mon Espace";
 require_once __DIR__ . '/../src/partials/header.php';
 
 $lecture_seule = !isset($_GET['modifier']);
+$onglet_actif = (($_GET['onglet'] ?? 'infos'));
 
 // Infos de la base, remplacées par la saisie de l'utilisateur s'il y a eu une erreur
 $donnees = array_merge($informations_utilisateur, $donnees);
@@ -70,17 +72,17 @@ $statuts = require __DIR__ . '/../src/config/statuts.php';
     <h1>Bonjour, <?= htmlspecialchars($_SESSION['prenom']) ?></h1>
     <ul class="nav nav-tabs">
         <li class="nav-item">
-            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#infos" type="button">Mes informations</button>
+            <button class="nav-link <?php if ($onglet_actif === 'infos') : ?>active<?php endif; ?>" data-bs-toggle="tab" data-bs-target="#infos" type="button">Mes informations</button>
         </li>
         <li class="nav-item">
-            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#commandes" type="button">Mes commandes</button>
+            <button class="nav-link <?php if ($onglet_actif === 'commandes') : ?>active<?php endif; ?>" data-bs-toggle="tab" data-bs-target="#commandes" type="button">Mes commandes</button>
         </li>
     </ul>
     <div class="tab-content">
-        <div class="tab-pane fade show active" id="infos">
+        <div class="tab-pane fade <?php if ($onglet_actif === 'infos') : ?>show active<?php endif; ?>" id="infos">
             <?php require_once __DIR__ . '/../src/partials/mon_espace/infos.php'; ?>
         </div>
-        <div class="tab-pane fade" id="commandes">
+        <div class="tab-pane fade <?php if ($onglet_actif === 'commandes') : ?> show active<?php endif; ?>" id="commandes">
             <?php require_once __DIR__ . '/../src/partials/mon_espace/commandes.php'; ?>
         </div>
     </div>

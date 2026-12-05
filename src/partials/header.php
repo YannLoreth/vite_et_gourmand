@@ -47,3 +47,5 @@
               </div>
           </div>
       </nav>
+
+     <?php require __DIR__ . '/toasts.php'; ?>
